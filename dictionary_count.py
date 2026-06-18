@@ -33,19 +33,52 @@ CREATIVE_ASSETS = [
     }
 ]
 
-count_img = 0
-count_txt = 0
+# ---------- Task 1 ----------- #
+# --- Nested Data Structures --- # 
 
-for i in CREATIVE_ASSETS:
-    print("ID: " + i['asset_id'], "Type: " + i['type'])
-    if i['type'] == 'text':
-        print("Headline: " + i['data']['headline'])
+def counter():
+    count_img = 0
+    count_txt = 0
+    for i in CREATIVE_ASSETS:
+        print("ID: " + i['asset_id'], "Type: " + i['type'])
+        if i['type'] == 'text':
+            print("Headline: " + i['data']['headline'])
 
-for i in CREATIVE_ASSETS:
-    if i['type'] == 'image':
-        count_img += 1
-    elif i['type'] == 'text':
-        count_txt += 1
+    for i in CREATIVE_ASSETS:
+        if i['type'] == 'image':
+            count_img += 1
+        elif i['type'] == 'text':
+            count_txt += 1
 
-print(f"Image Assets: {count_img}")
-print(f"Text Assets: {count_txt}")
+    print(f"Image Assets: {count_img}")
+    print(f"Text Assets: {count_txt}")
+
+
+# ---------- Task 2 ----------- #
+# ----- Ad Quality Scores ----- # 
+
+
+def score_headline(headline_text):
+    power_words = ["sale", "free", "offer"]
+    asset_score = 100
+    if len(headline_text) > 20:
+        asset_score -= 25
+    if not any(x.lower() in headline_text.lower() for x in power_words):
+        asset_score -= 20
+    print(f"Headline: {headline_text} Score: {asset_score}")
+
+for asset in CREATIVE_ASSETS:
+    if asset['type'] == 'text':
+        score_headline(asset['data']['headline'])
+
+
+def score_description(description_text):
+    description_score = 100
+    if len(description_text) < 45:
+        description_score -= 30
+    print(f"Description Score: {description_score}")
+
+
+for asset in CREATIVE_ASSETS:
+    if asset['type'] == 'text':
+        score_description(asset['data']['description'])
